@@ -1,0 +1,60 @@
+# Secrets and local configuration. Example files are intentionally committed.
+.env
+.env.*
+!.env.example
+!.env.*.example
+!backend/.env.example
+!.env.local.example
+
+# JavaScript dependencies and framework output.
+/node_modules/
+/.pnp/
+.pnp.*
+/.next/
+/.next-build/
+/out/
+/.vercel/
+/coverage/
+/build/
+/dist/
+/release-resources/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python environments, bytecode, test/cache output.
+/backend/.venv/
+/backend/venv/
+venv/
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/backend/.pytest_cache/
+/.ruff_cache/
+
+# Runtime data is user-specific (SQLite, video, artwork, captions, job checkpoints,
+# temporary frames, OAuth diagnostics and logs). Source migrations stay tracked.
+/backend/data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Keys/certificates and OS/editor noise.
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Package-manager logs.
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*

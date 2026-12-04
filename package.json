@@ -1,0 +1,77 @@
+{
+  "name": "reelautomation",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "test:progress": "node --test lib/download-progress.test.mjs",
+    "desktop": "electron .",
+    "test:desktop": "node --test electron/tests/*.test.cjs",
+    "desktop:prepare": "node electron/prepare-package.cjs",
+    "desktop:pack": "npm run desktop:prepare && electron-builder --win dir",
+    "desktop:installer": "npm run desktop:prepare && electron-builder --win nsis",
+    "desktop:production": "npm run desktop:prepare && electron-builder --win dir && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.reelautomation.desktop",
+    "productName": "ReelAutomation",
+    "extraResources": [
+      {
+        "from": "release-resources/resources",
+        "to": "."
+      },
+      {
+        "from": "LICENSE",
+        "to": "legal/LICENSE"
+      },
+      {
+        "from": "THIRD_PARTY_LICENSES.md",
+        "to": "legal/THIRD_PARTY_LICENSES.md"
+      }
+    ],
+    "compression": "normal",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**",
+      "package.json"
+    ],
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "ReelAutomation-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "45.3.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "lucide-react": "^1.73.0",
+    "next": "^16.4.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
