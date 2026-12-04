@@ -228,7 +228,7 @@ Bug reports and focused pull requests are welcome. Read [`CONTRIBUTING.md`](CONT
 
 ## License
 
-The original ReelAutomation code is proposed for release under the MIT License; see [`LICENSE`](LICENSE). Third-party packages, bundled runtime components, brand assets, and the separate Meta Scheduler project retain their own licenses and attribution requirements. Review [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and the pending ownership notes in [`OPEN_SOURCE_READINESS.md`](OPEN_SOURCE_READINESS.md) before publication.
+The original ReelAutomation code is released under the MIT License; see [`LICENSE`](LICENSE). Third-party packages, bundled runtime components, brand assets, and the separate Meta Scheduler project retain their own licenses and attribution requirements. Review [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) before redistributing the Windows installer; its bundled binary dependency terms still need review.
 
 ## Acknowledgements
 
